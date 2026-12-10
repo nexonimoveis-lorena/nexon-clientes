@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nexon Imóveis · Clientes</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#16355f;--blue:#2f7fe0;--bg:#f3f5f9;--card:#fff;--line:#e2e7ef;--txt:#1b2533;--mut:#6b7889;--red:#d64545;--redbg:#fbe9e9;--ok:#1f8a4c;--okbg:#e6f4ec;--warn:#b4540f;--warnbg:#fdf0e3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+header{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;border-radius:10px;background:var(--navy2);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800;font-size:22px}
+.logo b{display:block;letter-spacing:.12em;font-size:15px}
+.logo small{display:block;opacity:.75;font-size:12px}
+header .sp{flex:1}
+.sync{font-size:12px;opacity:.7}
+.hub{color:#fff;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:8px}
+.hub:hover{background:rgba(255,255,255,.1)}
+main{padding:22px 28px;max-width:1280px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.stat b{font-size:26px;display:block;line-height:1.1}
+.stat span{font-size:12px;color:var(--mut)}
+.stat.venc b{color:var(--red)}
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:11px 16px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab:hover{color:var(--navy)}
+.tab.on{color:var(--navy);border-bottom-color:var(--blue)}
+.tab .n{display:inline-block;margin-left:8px;min-width:22px;padding:1px 7px;border-radius:999px;background:#e8edf5;font-size:12px;color:var(--navy2);text-align:center}
+.tab.on .n{background:var(--blue);color:#fff}
+.tab.ex{margin-left:auto;font-weight:500;font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar .sp{flex:1}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--txt);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #2f7fe055;border-color:var(--blue)}
+textarea{resize:vertical;min-height:64px}
+#q{width:auto;min-width:240px;flex:0 1 300px}
+.bar select{width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;font-size:13px;color:var(--mut);cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.red.on{background:var(--red);border-color:var(--red)}
+.btn{border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}
+.btn.dan{background:var(--red)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.aviso{background:#fff8e6;border:1px solid #f1deaa;color:#7a5b00;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line);background:#fafbfd;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.exr td{opacity:.7}
+.nome{font-weight:700}
+.obs{color:var(--mut);font-size:13px;margin-top:3px;word-break:break-word}
+.tipo{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+.tipo.locacao{background:#e5f0fa;color:#1f6aa8}
+.tipo.venda{background:#efe9fb;color:#6a3fb5}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tag.g{background:var(--okbg);color:var(--ok)}
+.tag.y{background:var(--warnbg);color:var(--warn)}
+.tag.r{background:var(--redbg);color:var(--red)}
+.tag.m{background:#eef1f6;color:var(--mut)}
+.when{font-size:13px}
+.when small{color:var(--mut);display:block;margin-top:3px}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.ib{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;color:var(--mut);text-decoration:none}
+.ib:hover{color:var(--navy);border-color:var(--navy)}
+.ib.wa:hover{color:var(--ok);border-color:var(--ok)}
+.ib.del:hover{color:var(--red);border-color:var(--red)}
+.empty{padding:44px 20px;text-align:center;color:var(--mut)}
+.cfg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;max-width:640px;margin:40px auto}
+.cfg h2{margin-top:0}.cfg input{margin:10px 0}
+.mut{color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(11,31,58,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.hidden{display:none}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:500px;padding:22px;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.modal label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;cursor:pointer;font-weight:600;font-size:14px;color:var(--txt)}
+.seg input{display:none}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--navy);color:#fff}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.on{opacity:1}
+@media(max-width:720px){
+  header{padding:12px}main{padding:12px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:10px 12px}.stat b{font-size:22px}
+  #q{min-width:0;flex:1 1 100%}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-bottom:1px solid var(--line);padding:10px 4px}
+  td{border:0;padding:4px 12px}
+  .acts{justify-content:flex-start;padding-top:8px}
+  .modal .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="mark">N</div>
+    <div><b>NEXON IMÓVEIS</b><small>Clientes</small></div>
+  </div>
+  <div class="sp"></div>
+  <span class="sync" id="sync"></span> <a id="sair" style="color:#9fb3cf;font-size:12px;cursor:pointer;margin-left:10px;text-decoration:underline">Sair</a>
+  <a class="hub" id="hub" href="#" style="display:none">← Painel</a>
+</header>
+
+<main id="main">
+  <div class="stats">
+    <div class="stat"><span>Ativos</span><b id="sAt">0</b></div>
+    <div class="stat"><span>Locação</span><b id="sLoc">0</b></div>
+    <div class="stat"><span>Venda</span><b id="sVen">0</b></div>
+    <div class="stat venc"><span>Vencidos (rever contato)</span><b id="sVenc">0</b></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Buscar nome, telefone, bairro…">
+    <div class="chips" id="chips"></div>
+    <select id="fTipo"><option value="">Todos os imóveis</option></select>
+    <select id="fOrd">
+      <option value="antigas">Mais antigos primeiro</option>
+      <option value="recentes">Mais recentes primeiro</option>
+    </select>
+    <div class="sp"></div>
+    <button class="btn" id="bNovo">+ Novo cliente</button>
+  </div>
+  <div class="aviso" id="aviso" style="display:none"></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Cliente</th><th>Procura</th><th>Cadastro</th><th>Situação</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none"></div>
+  </div>
+</main>
+
+<!-- cadastrar / editar -->
+<div class="ov hidden" id="formOv">
+  <form class="modal" id="form" autocomplete="off">
+    <h3 id="formTitulo">Novo cliente</h3>
+    <label>Procura para *</label>
+    <div class="seg">
+      <label><input type="radio" name="interesse" value="locacao" checked>Locação</label>
+      <label><input type="radio" name="interesse" value="venda">Venda</label>
+    </div>
+    <div class="row">
+      <div><label for="fNome">Nome *</label><input id="fNome" required></div>
+      <div><label for="fTel">Telefone / WhatsApp *</label><input id="fTel" inputmode="tel" required></div>
+    </div>
+    <div class="row">
+      <div><label for="fImovel">Tipo de imóvel</label>
+        <select id="fImovel">
+          <option value="">Qualquer</option><option>Casa</option><option>Apartamento</option><option>Kitnet</option>
+          <option>Terreno / Lote</option><option>Comercial</option><option>Sítio / Chácara</option><option>Outro</option>
+        </select></div>
+      <div><label for="fQuartos">Quartos</label>
+        <select id="fQuartos"><option value="">Indiferente</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="fBairro">Bairro / região</label><input id="fBairro" placeholder="Ex.: Centro, Cecap"></div>
+      <div><label for="fValor">Valor máximo (R$)</label><input id="fValor" inputmode="numeric" placeholder="Ex.: 1500"></div>
+    </div>
+    <label for="fObs">Observação</label>
+    <textarea id="fObs" placeholder="Ex.: aceita pet, precisa de garagem, mudança em janeiro…"></textarea>
+    <label for="fData">Data do cadastro</label>
+    <input id="fData" type="date">
+    <div class="err" id="formErr"></div>
+    <div class="foot">
+      <button type="button" class="btn sec" data-close>Cancelar</button>
+      <button class="btn" type="submit" id="bSalvar">Salvar</button>
+    </div>
+  </form>
+</div>
+
+<!-- confirmação -->
+<div class="ov hidden" id="confOv">
+  <div class="modal">
+    <h3 id="confTitle"></h3>
+    <p id="confText" class="mut" style="margin:8px 0 0"></p>
+    <div id="confExtra"></div>
+    <div class="foot">
+      <button class="btn sec" data-close>Cancelar</button>
+      <button class="btn" id="confOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+// Cole aqui a URL do Apps Script (termina em /exec):
+const API_URL = "";
+// Endereço da página inicial com os botões das ferramentas:
+const HUB_URL = "https://nexonimoveiscontrole.com.br/";
+// Prazo (em dias) até o contato precisar ser revisto:
+const PRAZO = { locacao: 30, venda: 90 };
+/* ======================== */
+
+const $ = s => document.querySelector(s);
+const api = () => API_URL || localStorage.getItem("nexon_api_clientes") || "";
+let items = [];
+let aba = "ativos";
+let fInt = "";      // "", locacao, venda, vencidos
+let editId = null;
+let ocupado = false;
+
+/* ---------- utilidades ---------- */
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const pad = n => String(n).padStart(2, "0");
+function hojeISO() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function parseDia(s) { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function fmtDia(s) { const d = parseDia(s); return d ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : esc(s || ""); }
+function diasDesde(s) {
+  const d = parseDia(s); if (!d) return 0;
+  const h = new Date(); const h0 = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+  return Math.max(0, Math.round((h0 - d) / 86400000));
+}
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2800); }
+const intNome = t => t === "venda" ? "Venda" : "Locação";
+const moeda = v => v ? "R$ " + Number(v).toLocaleString("pt-BR") : "";
+const soDig = s => String(s || "").replace(/\D/g, "");
+function waLink(tel) { let d = soDig(tel); if (d.length <= 11) d = "55" + d; return "https://wa.me/" + d; }
+
+// situação conforme os dias desde o último contato
+function situacao(c) {
+  const prazo = PRAZO[c.interesse] || 30;
+  const d = diasDesde(c.data_contato || c.data_cadastro);
+  let cls, txt;
+  if (d > prazo) { cls = "r"; txt = `Venceu há ${d - prazo} dia${d - prazo > 1 ? "s" : ""}`; }
+  else if (d >= Math.ceil(prazo * 0.6)) { cls = "y"; txt = prazo - d === 0 ? "Vence hoje" : `Vence em ${prazo - d} dia${prazo - d > 1 ? "s" : ""}`; }
+  else { cls = "g"; txt = `Vence em ${prazo - d} dias`; }
+  return { cls, txt, dias: d, prazo, vencido: d > prazo };
+}
+
+/* ---------- acesso (senha da equipe) ---------- */
+const COOKIE_DOM = () => /(^|\.)nexonimoveiscontrole\.com\.br$/.test(location.hostname) ? "; domain=.nexonimoveiscontrole.com.br" : "";
+const lerCookieK = () => { const m = document.cookie.match(/(?:^|; )nexon_k=([^;]*)/); try { return m ? decodeURIComponent(m[1]) : ""; } catch (e) { return ""; } };
+const gravarCookieK = v => { document.cookie = "nexon_k=" + (v ? encodeURIComponent(v) : "") + "; path=/; max-age=" + (v ? 2592000 : 0) + COOKIE_DOM() + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); };
+const getK = () => { let v = lerCookieK(); if (!v) { try { v = localStorage.getItem("nexon_k") || ""; } catch (e) {} } return v; };
+const setK = v => { gravarCookieK(v); try { v ? localStorage.setItem("nexon_k", v) : localStorage.removeItem("nexon_k"); } catch (e) {} };
+const erroAcesso = e => ["senha", "bloqueado", "sem-senha"].includes(String(e));
+let loginAberto = false;
+let pronto = null;
+function mostrarLogin(msg) {
+  if (loginAberto) { if (msg) document.getElementById("lgErr").textContent = msg; return; }
+  loginAberto = true;
+  const d = document.createElement("div"); d.id = "login";
+  d.style.cssText = "position:fixed;inset:0;z-index:300;background:#0b1f3a;display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit";
+  d.innerHTML = `<form style="background:#fff;border-radius:16px;padding:28px;max-width:340px;width:100%;text-align:center">
+    <div style="font-weight:800;letter-spacing:.06em;color:#0b1f3a;font-size:18px">NEXON IMÓVEIS</div>
+    <p style="margin:6px 0 18px;color:#64748b;font-size:14px">Acesso restrito à equipe. Digite a senha.</p>
+    <input id="lgSenha" type="password" autocomplete="current-password" placeholder="Senha" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px">
+    <div id="lgErr" style="color:#d64545;font-size:13px;min-height:18px;margin:8px 0"></div>
+    <button type="submit" style="width:100%;padding:12px;border:0;border-radius:10px;background:#2f7fe0;color:#fff;font-weight:700;font-size:15px;cursor:pointer">Entrar</button></form>`;
+  document.body.appendChild(d);
+  document.getElementById("lgErr").textContent = msg || "";
+  d.querySelector("form").onsubmit = async e => {
+    e.preventDefault();
+    const v = document.getElementById("lgSenha").value; if (!v) return;
+    setK(v); document.getElementById("lgErr").textContent = "Verificando…"; await carregar();
+  };
+  setTimeout(() => document.getElementById("lgSenha").focus(), 50);
+}
+function fecharLogin() { const d = document.getElementById("login"); if (d) d.remove(); loginAberto = false; }
+function acessoNegado(e) {
+  if (e === "senha") setK("");
+  mostrarLogin(e === "senha" ? "Senha incorreta." : e === "bloqueado" ? "Muitas tentativas. Aguarde 10 minutos." : "Senha ainda não configurada no servidor.");
+}
+function sair() { setK(""); location.reload(); }
+
+/* ---------- API ---------- */
+async function carregar(silencioso) {
+  if (!api()) return telaConfig();
+  if (!getK()) return mostrarLogin();
+  try {
+    let j;
+    if (pronto && Date.now() - pronto.t < 8000) { j = pronto.d; pronto = null; }
+    else { const r = await fetch(api() + "?k=" + encodeURIComponent(getK()) + "&t=" + Date.now()); j = await r.json(); }
+    if (!j.ok) { if (erroAcesso(j.erro)) return acessoNegado(j.erro); throw new Error(j.erro); }
+    fecharLogin();
+    items = j.clientes;
+    render();
+    $("#sync").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    $("#sync").textContent = "Sem conexão";
+    if (!silencioso) toast("Erro ao carregar: " + e.message);
+  }
+}
+async function enviar(body) {
+  body.k = getK();
+  const r = await fetch(api(), { method: "POST", body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) { if (erroAcesso(j.erro)) { acessoNegado(j.erro); throw new Error("Faça login de novo"); } throw new Error(j.erro); }
+  if (j.dados) pronto = { d: Object.assign({ ok: true }, j.dados), t: Date.now() };
+  return j;
+}
+
+/* ---------- tela ---------- */
+const ICO = {
+  wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>',
+  ed: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>',
+  del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>'
+};
+
+function render() {
+  const vivos = items.filter(i => !i.excluido);
+  const ativos = vivos.filter(i => !i.arquivado);
+  const arq = vivos.filter(i => i.arquivado);
+  const nEx = items.length - vivos.length;
+  $("#sAt").textContent = ativos.length;
+  $("#sLoc").textContent = ativos.filter(i => i.interesse === "locacao").length;
+  $("#sVen").textContent = ativos.filter(i => i.interesse === "venda").length;
+  $("#sVenc").textContent = ativos.filter(i => situacao(i).vencido).length;
+
+  const T = (a, l, n, extra) => `<button class="tab ${extra || ""} ${aba === a ? "on" : ""}" data-a="${a}">${l}<span class="n">${n}</span></button>`;
+  $("#tabs").innerHTML = T("ativos", "Ativos", ativos.length) + T("arquivados", "Arquivados", arq.length) + T("excluidos", "Excluídos", nEx, "ex");
+
+  const emAtivos = aba === "ativos";
+  $("#chips").style.display = emAtivos ? "" : "none";
+  $("#chips").innerHTML = [["", "Todos"], ["locacao", "Locação"], ["venda", "Venda"], ["vencidos", "Vencidos"]]
+    .map(([v, l]) => `<button class="chip ${v === "vencidos" ? "red" : ""} ${fInt === v ? "on" : ""}" data-i="${v}">${l}</button>`).join("");
+
+  const av = $("#aviso");
+  av.style.display = aba === "ativos" ? "none" : "block";
+  av.textContent = aba === "arquivados" ? "Clientes que já encontraram imóvel ou desistiram. Clique em Reativar se voltarem a procurar."
+    : "Registros excluídos. Nada se perde: clique em Restaurar para trazer de volta.";
+
+  // tipos de imóvel que existem na lista (para o filtro)
+  const tipos = [...new Set(vivos.map(i => i.imovel_tipo).filter(Boolean))].sort();
+  const sel = $("#fTipo"), atual = sel.value;
+  sel.innerHTML = `<option value="">Todos os imóveis</option>` + tipos.map(t => `<option ${t === atual ? "selected" : ""}>${esc(t)}</option>`).join("");
+
+  const q = $("#q").value.trim().toLowerCase();
+  let lista = aba === "excluidos" ? items.filter(i => i.excluido) : aba === "arquivados" ? arq : ativos;
+  if (emAtivos && fInt) lista = lista.filter(i => fInt === "vencidos" ? situacao(i).vencido : i.interesse === fInt);
+  if (sel.value) lista = lista.filter(i => i.imovel_tipo === sel.value);
+  if (q) lista = lista.filter(i => [i.nome, i.telefone, i.bairro, i.imovel_tipo, i.obs, intNome(i.interesse)].join(" ").toLowerCase().includes(q));
+  const asc = $("#fOrd").value === "antigas";
+  lista.sort((a, b) => {
+    const x = String(a.data_contato || a.data_cadastro), y = String(b.data_contato || b.data_cadastro);
+    return asc ? x.localeCompare(y) : y.localeCompare(x);
+  });
+
+  $("#rows").innerHTML = lista.map(i => {
+    const s = situacao(i);
+    const proc = [i.imovel_tipo, i.quartos ? i.quartos + " quarto" + (i.quartos === "1" ? "" : "s") : "", i.bairro, i.valor_max ? "até " + moeda(i.valor_max) : ""].filter(Boolean).join(" · ");
+    let sit, acoes;
+    if (i.excluido) {
+      sit = `<span class="tag m">Excluído</span>`;
+      acoes = `<button class="btn sec sm" data-rest="${esc(i.id)}">Restaurar</button>`;
+    } else if (i.arquivado) {
+      sit = `<span class="tag m">Arquivado</span><div class="when"><small>${esc(i.motivo_arquivo || "")}${i.data_arquivado ? " · " + fmtDia(i.data_arquivado) : ""}</small></div>`;
+      acoes = `<button class="btn sec sm" data-reat="${esc(i.id)}">Reativar</button><button class="ib del" title="Excluir" data-del="${esc(i.id)}">${ICO.del}</button>`;
+    } else {
+      sit = `<span class="tag ${s.cls}">${s.txt}</span><div class="when"><small>${s.dias} dia${s.dias === 1 ? "" : "s"} · prazo ${s.prazo} dias</small></div>`;
+      acoes = `<a class="ib wa" title="Abrir WhatsApp" target="_blank" rel="noopener" href="${esc(waLink(i.telefone))}">${ICO.wa}</a>`
+        + `<button class="btn ok sm" data-ren="${esc(i.id)}" title="Falei com o cliente e ele ainda procura">Ainda procura</button>`
+        + `<button class="btn sec sm" data-arq="${esc(i.id)}">Encerrar</button>`
+        + `<button class="ib" title="Editar" data-ed="${esc(i.id)}">${ICO.ed}</button>`
+        + `<button class="ib del" title="Excluir" data-del="${esc(i.id)}">${ICO.del}</button>`;
+    }
+    const contato = i.data_contato && i.data_contato !== i.data_cadastro ? `<small>último contato ${fmtDia(i.data_contato)}</small>` : "";
+    return `<tr class="${i.excluido ? "exr" : ""}">
+      <td><span class="tipo ${i.interesse === "venda" ? "venda" : "locacao"}">${intNome(i.interesse)}</span><div class="nome">${esc(i.nome)}</div><div class="obs">${esc(i.telefone)}</div></td>
+      <td>${esc(proc) || '<span class="mut">—</span>'}${i.obs ? `<div class="obs">${esc(i.obs)}</div>` : ""}</td>
+      <td class="when">${fmtDia(i.data_cadastro)}${contato ? `<br>${contato}` : ""}</td>
+      <td>${sit}</td>
+      <td><div class="acts">${acoes}</div></td>
+    </tr>`;
+  }).join("");
+
+  const vazio = $("#empty");
+  vazio.style.display = lista.length ? "none" : "block";
+  vazio.textContent = (q || fInt || sel.value) ? "Nenhum cliente encontrado com esses filtros."
+    : aba === "ativos" ? "Nenhum cliente ativo. Clique em “Novo cliente” para cadastrar."
+    : aba === "arquivados" ? "Nenhum cliente arquivado." : "Nenhum registro excluído.";
+}
+
+/* ---------- modais ---------- */
+document.querySelectorAll(".ov").forEach(ov => ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) ov.classList.add("hidden"); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".ov").forEach(o => o.classList.add("hidden")); });
+
+let confAcao = null;
+function confirmar(titulo, texto, okLabel, okClasse, extra, acao) {
+  $("#confTitle").textContent = titulo; $("#confText").textContent = texto; $("#confExtra").innerHTML = extra || "";
+  const ok = $("#confOk"); ok.textContent = okLabel; ok.className = "btn " + (okClasse || ""); ok.disabled = false;
+  confAcao = acao; $("#confOv").classList.remove("hidden");
+}
+$("#confOk").onclick = async () => {
+  if (!confAcao) return;
+  const a = confAcao, b = $("#confOk"); b.disabled = true;
+  try { await a(); confAcao = null; $("#confOv").classList.add("hidden"); await carregar(); }
+  catch (e) { toast("Erro: " + e.message); b.disabled = false; }
+};
+
+function abrirForm(c) {
+  $("#form").reset(); $("#formErr").textContent = ""; $("#form")._dup = false;
+  editId = c ? c.id : null;
+  $("#formTitulo").textContent = c ? "Editar cliente" : "Novo cliente";
+  $("#fData").value = c ? c.data_cadastro : hojeISO();
+  if (c) {
+    $("#form input[name=interesse][value=" + (c.interesse === "venda" ? "venda" : "locacao") + "]").checked = true;
+    $("#fNome").value = c.nome; $("#fTel").value = c.telefone; $("#fBairro").value = c.bairro;
+    $("#fValor").value = c.valor_max; $("#fObs").value = c.obs;
+    $("#fQuartos").value = c.quartos;
+    const sel = $("#fImovel");
+    if (c.imovel_tipo && ![...sel.options].some(o => o.value === c.imovel_tipo)) sel.add(new Option(c.imovel_tipo));
+    sel.value = c.imovel_tipo;
+  }
+  $("#formOv").classList.remove("hidden");
+  setTimeout(() => $("#fNome").focus(), 30);
+}
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault(); if (ocupado) return;
+  const item = {
+    interesse: ($("#form input[name=interesse]:checked") || {}).value || "locacao",
+    nome: $("#fNome").value.trim(), telefone: $("#fTel").value.trim(),
+    imovel_tipo: $("#fImovel").value, quartos: $("#fQuartos").value,
+    bairro: $("#fBairro").value.trim(), valor_max: soDig($("#fValor").value),
+    obs: $("#fObs").value.trim(), data_cadastro: $("#fData").value
+  };
+  // aviso de telefone repetido (só ao cadastrar)
+  if (!editId) {
+    const dig = soDig(item.telefone);
+    const rep = dig.length >= 8 && items.find(i => !i.excluido && !i.arquivado && soDig(i.telefone).slice(-8) === dig.slice(-8));
+    if (rep && !$("#form")._dup) {
+      $("#formErr").textContent = `Atenção: ${rep.nome} já está cadastrado(a) com esse telefone (${intNome(rep.interesse)}). Clique em Salvar de novo para cadastrar mesmo assim.`;
+      $("#form")._dup = true; return;
+    }
+  }
+  ocupado = true; const b = $("#bSalvar"); b.disabled = true; b.textContent = "Salvando…";
+  try {
+    await enviar(editId ? { action: "editar", id: editId, item } : { action: "registrar", item });
+    $("#formOv").classList.add("hidden");
+    toast(editId ? "Cliente atualizado" : "Cliente cadastrado"); await carregar();
+  } catch (err) { $("#formErr").textContent = "Não foi possível salvar: " + err.message; }
+  finally { ocupado = false; b.disabled = false; b.textContent = "Salvar"; }
+});
+
+$("#rows").addEventListener("click", e => {
+  const g = a => { const el = e.target.closest(`[data-${a}]`); return el ? items.find(x => x.id === el.dataset[a]) : null; };
+  let i;
+  if ((i = g("ren"))) confirmar("Cliente ainda procura?", `${i.nome} — a contagem de ${PRAZO[i.interesse] || 30} dias recomeça a partir da data abaixo.`, "Confirmar", "ok",
+    `<label style="display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 5px" for="cData">Data do contato</label><input id="cData" type="date" value="${hojeISO()}">`,
+    async () => { await enviar({ action: "renovar", id: i.id, data: $("#cData").value }); toast("Contato renovado"); });
+  else if ((i = g("arq"))) confirmar("Encerrar ficha?", `${i.nome} vai para Arquivados. Dá para reativar depois.`, "Encerrar", "",
+    `<label style="display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 5px" for="cMot">Motivo</label>
+     <select id="cMot"><option>Já encontrou imóvel</option><option>Fechou com a Nexon</option><option>Desistiu</option><option>Sem retorno</option><option>Outro</option></select>`,
+    async () => { await enviar({ action: "arquivar", id: i.id, motivo: $("#cMot").value }); toast("Ficha encerrada"); });
+  else if ((i = g("ed"))) abrirForm(i);
+  else if ((i = g("reat"))) confirmar("Reativar cliente?", `${i.nome} volta para Ativos e a contagem recomeça hoje.`, "Reativar", "", "",
+    async () => { await enviar({ action: "desarquivar", id: i.id }); toast("Cliente reativado"); });
+  else if ((i = g("del"))) confirmar("Excluir registro?", `${i.nome}. Vai para a aba Excluídos e dá para restaurar depois.`, "Excluir", "dan", "",
+    async () => { await enviar({ action: "excluir", id: i.id }); toast("Movido para Excluídos"); });
+  else if ((i = g("rest"))) confirmar("Restaurar registro?", `${i.nome}.`, "Restaurar", "", "",
+    async () => { await enviar({ action: "restaurar", id: i.id }); toast("Registro restaurado"); });
+});
+
+/* ---------- tela de configuração (só aparece se API_URL estiver vazia) ---------- */
+function telaConfig() {
+  $("#main").innerHTML = `<div class="cfg"><h2>Configurar conexão</h2>
+    <p>Cole abaixo a URL do Apps Script (termina em <code>/exec</code>).</p>
+    <p class="mut">Isso fica salvo só neste navegador. Para valer para todo mundo, coloque a URL na linha <code>API_URL</code> do arquivo <code>index.html</code>.</p>
+    <input id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec">
+    <button class="btn" id="cfgOk">Salvar e abrir</button></div>`;
+  $("#cfgOk").onclick = () => {
+    const u = $("#cfgUrl").value.trim();
+    if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(u)) { toast("URL não parece do Apps Script"); return; }
+    localStorage.setItem("nexon_api_clientes", u); location.reload();
+  };
+}
+
+/* ---------- início ---------- */
+function init() {
+  if (HUB_URL) { const h = $("#hub"); h.href = HUB_URL; h.style.display = ""; }
+  if (!api()) return telaConfig();
+  $("#q").oninput = render; $("#fTipo").onchange = render; $("#fOrd").onchange = render;
+  $("#bNovo").onclick = () => abrirForm(null);
+  $("#tabs").onclick = e => { const b = e.target.closest(".tab"); if (b) { aba = b.dataset.a; render(); } };
+  $("#chips").onclick = e => { const b = e.target.closest(".chip"); if (b) { fInt = b.dataset.i; render(); } };
+  document.getElementById("sair").onclick = sair;
+  carregar();
+  setInterval(() => { if (!document.hidden) carregar(true); }, 30000);
+}
+init();
+</script>
+</body>
+</html>
