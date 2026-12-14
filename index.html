@@ -198,10 +198,13 @@ tr.exr td{opacity:.7}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 // Cole aqui a URL do Apps Script (termina em /exec):
-const API_URL = "https://script.google.com/macros/s/AKfycbxrSLsgn6zcxcYmixAWKhijFtnWlhvfYATIyWhECFpiMj9nzmE2N_0I1KkF8Vx-MYbj/exec";
+const SUPABASE_URL = "https://fkxpjuruaizooepyfnqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Tg-PvYFh6JeiO7bGoNlnGA_ZDIipWwl"; // chave pública: a proteção está nas regras (RLS) do banco
+const EQUIPE_EMAIL = "nexonimoveis@gmail.com"; // login compartilhado da equipe; a tela pede só a senha
 // Endereço da página inicial com os botões das ferramentas:
 const HUB_URL = "https://nexonimoveiscontrole.com.br/";
 // Prazo (em dias) até o contato precisar ser revisto:
@@ -209,7 +212,7 @@ const PRAZO = { locacao: 30, venda: 90 };
 /* ======================== */
 
 const $ = s => document.querySelector(s);
-const api = () => API_URL || localStorage.getItem("nexon_api_clientes") || "";
+const api = () => SUPABASE_URL;
 let items = [];
 let aba = "ativos";
 let fInt = "";      // "", locacao, venda, vencidos
@@ -278,33 +281,126 @@ function acessoNegado(e) {
   if (e === "senha") setK("");
   mostrarLogin(e === "senha" ? "Senha incorreta." : e === "bloqueado" ? "Muitas tentativas. Aguarde 10 minutos." : "Senha ainda não configurada no servidor.");
 }
-function sair() { setK(""); location.reload(); }
+async function sair() { setK(""); try { await sb.auth.signOut({ scope: "local" }); } catch (e) {} location.reload(); }
 
 /* ---------- API ---------- */
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+const NX_TZ = "America/Sao_Paulo";
+const nxFmt = o => new Intl.DateTimeFormat("sv-SE", Object.assign({ timeZone: NX_TZ }, o)).format(new Date());
+const nxAgora = () => nxFmt({ year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+const nxHoje = () => nxFmt({ year: "numeric", month: "2-digit", day: "2-digit" });
+const nxId = () => (crypto.randomUUID ? crypto.randomUUID() : "id" + Date.now() + Math.random().toString(16).slice(2));
+const nxTxt = (v, max) => String(v == null ? "" : v).trim().slice(0, max);
+const nxDia = v => { const m = String(v || "").match(/^(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ""; };
+
+async function nxSessao() {
+  const k = getK();
+  if (!k) { try { await sb.auth.signOut({ scope: "local" }); } catch (e) {} throw new Error("senha-vazia"); }
+  const { data } = await sb.auth.getSession();
+  if (data && data.session) return;
+  const { error } = await sb.auth.signInWithPassword({ email: EQUIPE_EMAIL, password: k });
+  if (error) throw new Error(/invalid|credential|password/i.test(error.message) ? "senha" : error.message);
+}
+function nxFalha(e) {
+  const m = String((e && e.message) || e);
+  if (m === "senha-vazia") { mostrarLogin(); return true; }
+  if (m === "senha") { acessoNegado("senha"); return true; }
+  return false;
+}
+async function nxLer(tabela, ordem) {
+  let q = sb.from(tabela).select("*");
+  if (ordem) q = q.order(ordem, { ascending: true });
+  const { data, error } = await q.limit(5000);
+  if (error) throw error;
+  return data || [];
+}
+async function nxErroCarga(e, silencioso) {
+  if (e && (e.status === 401 || /jwt|token/i.test(String(e.message)))) { try { await sb.auth.signOut({ scope: "local" }); } catch (x) {} acessoNegado("senha"); return; }
+  const s = document.getElementById("sync"); if (s) s.textContent = "Sem conexão";
+  if (!silencioso) toast("Erro ao carregar: " + ((e && e.message) || e));
+}
+let nxCanal = null;
+function nxRealtime(tabelas, pode) {
+  if (nxCanal) return;
+  let t = null;
+  const sinal = () => { clearTimeout(t); t = setTimeout(() => { if (!document.hidden && (!pode || pode())) carregar(true); }, 500); };
+  nxCanal = sb.channel("nx-" + tabelas[0]);
+  tabelas.forEach(tb => { nxCanal = nxCanal.on("postgres_changes", { event: "*", schema: "public", table: tb }, sinal); });
+  nxCanal.subscribe();
+}
+async function nxLog(tabela, fk, id, acao, detalhe) {
+  const o = { id: nxId(), acao, detalhe: detalhe || "", criado_em: nxAgora() }; o[fk] = id;
+  const { error } = await sb.from(tabela).insert(o);
+  if (error) throw error;
+}
+async function nxUpd(tabela, id, campos, colunas) {
+  const { data, error } = await sb.from(tabela).update(campos).eq("id", id).select(colunas || "id");
+  if (error) throw error;
+  if (!data || !data.length) throw new Error("Registro não encontrado");
+  return data[0];
+}
+const nxHora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
 async function carregar(silencioso) {
-  if (!api()) return telaConfig();
-  if (!getK()) return mostrarLogin();
+  try { await nxSessao(); }
+  catch (e) { if (nxFalha(e)) return; await nxErroCarga(e, silencioso); return; }
   try {
-    let j;
-    if (pronto && Date.now() - pronto.t < 8000) { j = pronto.d; pronto = null; }
-    else { const r = await fetch(api() + "?k=" + encodeURIComponent(getK()) + "&t=" + Date.now()); j = await r.json(); }
-    if (!j.ok) { if (erroAcesso(j.erro)) return acessoNegado(j.erro); throw new Error(j.erro); }
+    items = await nxLer("clientes", "criado_em");
     fecharLogin();
-    items = j.clientes;
     render();
-    $("#sync").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  } catch (e) {
-    $("#sync").textContent = "Sem conexão";
-    if (!silencioso) toast("Erro ao carregar: " + e.message);
-  }
+    $("#sync").textContent = "Atualizado às " + nxHora();
+    nxRealtime(["clientes"]);
+  } catch (e) { await nxErroCarga(e, silencioso); }
+}
+
+function cliLimpar(item) {
+  return {
+    interesse: item.interesse === "venda" ? "venda" : "locacao",
+    nome: nxTxt(item.nome, 120), telefone: nxTxt(item.telefone, 40), imovel_tipo: nxTxt(item.imovel_tipo, 40),
+    bairro: nxTxt(item.bairro, 120), valor_max: String(item.valor_max == null ? "" : item.valor_max).replace(/[^\d]/g, "").slice(0, 12),
+    quartos: nxTxt(item.quartos, 10), obs: nxTxt(item.obs, 1000)
+  };
+}
+function cliValidar(c) {
+  if (!c.nome) throw new Error("Informe o nome");
+  if (!c.telefone) throw new Error("Informe o telefone");
+}
+async function cliAlterar(id, campos, acao, detalhe) {
+  const r = await nxUpd("clientes", id, campos, "nome");
+  await nxLog("clientes_historico", "cliente_id", id, acao, r.nome + (detalhe ? " · " + detalhe : ""));
+  return { id };
+}
+async function cliRegistrar(item) {
+  const c = cliLimpar(item); cliValidar(c);
+  const dia = nxDia(item.data_cadastro) || nxHoje();
+  const r = Object.assign({ id: nxId(), data_cadastro: dia, data_contato: dia, arquivado: "", data_arquivado: "", motivo_arquivo: "", excluido: "", criado_em: nxAgora() }, c);
+  const { error } = await sb.from("clientes").insert(r);
+  if (error) throw error;
+  await nxLog("clientes_historico", "cliente_id", r.id, "Cadastrou", r.nome + " · " + (r.interesse === "venda" ? "Venda" : "Locação"));
+  return { id: r.id };
+}
+async function cliEditar(id, item) {
+  const c = cliLimpar(item); cliValidar(c);
+  const campos = Object.assign({}, c);
+  if (nxDia(item.data_cadastro)) campos.data_cadastro = nxDia(item.data_cadastro);
+  return await cliAlterar(id, campos, "Editou", "");
 }
 async function enviar(body) {
-  body.k = getK();
-  const r = await fetch(api(), { method: "POST", body: JSON.stringify(body) });
-  const j = await r.json();
-  if (!j.ok) { if (erroAcesso(j.erro)) { acessoNegado(j.erro); throw new Error("Faça login de novo"); } throw new Error(j.erro); }
-  if (j.dados) pronto = { d: Object.assign({ ok: true }, j.dados), t: Date.now() };
-  return j;
+  try {
+    await nxSessao();
+    const hoje = nxHoje();
+    if (body.action === "registrar") return await cliRegistrar(body.item || {});
+    if (body.action === "editar") return await cliEditar(body.id, body.item || {});
+    if (body.action === "renovar") { const d = nxDia(body.data) || hoje; return await cliAlterar(body.id, { data_contato: d }, "Renovou contato", d); }
+    if (body.action === "arquivar") { const m = nxTxt(body.motivo, 60); return await cliAlterar(body.id, { arquivado: "1", data_arquivado: hoje, motivo_arquivo: m }, "Arquivou", m); }
+    if (body.action === "desarquivar") return await cliAlterar(body.id, { arquivado: "", data_arquivado: "", motivo_arquivo: "", data_contato: hoje }, "Reativou", "");
+    if (body.action === "excluir") return await cliAlterar(body.id, { excluido: "1" }, "Excluiu", "");
+    if (body.action === "restaurar") return await cliAlterar(body.id, { excluido: "" }, "Restaurou", "");
+    throw new Error("Ação inválida");
+  } catch (e) {
+    if (nxFalha(e)) throw new Error("Faça login de novo");
+    throw new Error((e && e.message) || String(e));
+  }
 }
 
 /* ---------- tela ---------- */
